@@ -173,10 +173,10 @@ importers:
     dependencies:
       '@fontsource/pt-sans':
         specifier: ^5.3.0
-        version: 5.3.0
+        version: 5.3.1
       '@fontsource/rajdhani':
         specifier: ^5.3.0
-        version: 5.3.0
+        version: 5.3.1
       '@fortawesome/fontawesome-free':
         specifier: ~6.7.2
         version: 6.7.2
@@ -393,11 +393,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/pt-sans@5.3.0':
-    resolution: {integrity: sha512-qisFKuquwSWlELeuQHQldOa4oSxDAOFpak2hj3FjFcdo4eCUGV0trhIBk3qt+Py50L8JKWHKnnL7/JPxRH0TPw==}
+  '@fontsource/pt-sans@5.3.1':
+    resolution: {integrity: sha512-lP/x+zYRxN6xv1JmADS/XAJfRSPGnDa21MtUsE6/+x7PsHjZC1kk/4xL9xnvP93GG0bJffYoU5INJ+t4148AoA==}
 
-  '@fontsource/rajdhani@5.3.0':
-    resolution: {integrity: sha512-oBJgSIibWJvVBKseme1JczqPLoDHN97LHti4uh0LjfcJqQoVmnQQlRKIpEjTJV559rmVQ6qbVZZwKwk2wkBTtw==}
+  '@fontsource/rajdhani@5.3.1':
+    resolution: {integrity: sha512-2rE8x/2ITnmSPlzmSC050mY7E3D/JYxKtNwKHj1BsMemLa7XpNnJEZz0Bf/KxYIIU2NOfuimKArutW3NePeHyw==}
 
   '@fortawesome/fontawesome-free@6.7.2':
     resolution: {integrity: sha512-JUOtgFW6k9u4Y+xeIaEiLr3+cjoUPiAuLXoyKOJSia6Duzb7pq+A76P9ZdPDoAoxHdHzq6gE9/jKBGXlZT8FbA==}
@@ -1155,9 +1155,9 @@ snapshots:
   '@esbuild/win32-x64@0.28.1':
     optional: true
 
-  '@fontsource/pt-sans@5.3.0': {}
+  '@fontsource/pt-sans@5.3.1': {}
 
-  '@fontsource/rajdhani@5.3.0': {}
+  '@fontsource/rajdhani@5.3.1': {}
 
   '@fortawesome/fontawesome-free@6.7.2': {}
 
