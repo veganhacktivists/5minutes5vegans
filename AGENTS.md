@@ -61,7 +61,7 @@ for how production runs.
 - **Phone layout:** Swiper owns `.swiper-pagination` and rewrites it. On phones
   the open reply box moves into `#reply-dock` (`toggleVerbiageMsg` in
   `Verbiages.vue`), so leave Swiper's elements alone.
-- **Startup:** `nixpacks/start.sh` stops at the first failed step, with one
+- **Startup:** `docker/start.sh` stops at the first failed step, with one
   exception: `tweets:generate` may fail without stopping the site.
 - **Secrets:** none in the repo, fixtures or tests. GitGuardian runs on every
   PR and flags even Google's public reCAPTCHA test key.
@@ -71,5 +71,5 @@ for how production runs.
 - Open them as drafts, with one commit per change.
 - The description says what changed and why, how it was checked, and what
   wasn't checked.
-- CI runs build, test, browser and GitGuardian.
+- CI runs build, test, browser, docker and GitGuardian.
 - Merging to master deploys to production.
