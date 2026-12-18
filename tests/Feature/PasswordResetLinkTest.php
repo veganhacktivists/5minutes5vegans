@@ -24,7 +24,7 @@ class PasswordResetLinkTest extends TestCase
     // nginx itself was tested by hand; this keeps the config from drifting back
     public function testTheAccessLogHidesResetLinks()
     {
-        $config = file_get_contents(base_path('nixpacks/nginx.template.conf'));
+        $config = file_get_contents(base_path('docker/nginx.conf'));
 
         $this->assertStringContainsString('access_log /dev/stdout combined_hidden;', $config);
         $this->assertStringContainsString('"$request_logged"', $config);
