@@ -207,16 +207,16 @@ importers:
         version: 1.66.0
       '@vitejs/plugin-vue':
         specifier: ^6.0.9
-        version: 6.1.1(vite@8.4.4(@types/node@24.0.14)(esbuild@0.28.1)(sass@1.109.0)(terser@5.43.1))(vue@3.5.47)
+        version: 6.1.1(vite@8.4.4(@types/node@24.0.14)(esbuild@0.28.1)(sass@2.1.0)(terser@5.43.1))(vue@3.5.47)
       laravel-vite-plugin:
         specifier: ^3.2.0
-        version: 3.2.1(vite@8.4.4(@types/node@24.0.14)(esbuild@0.28.1)(sass@1.109.0)(terser@5.43.1))
+        version: 3.2.1(vite@8.4.4(@types/node@24.0.14)(esbuild@0.28.1)(sass@2.1.0)(terser@5.43.1))
       sass:
-        specifier: ^1.89.2
-        version: 1.109.0
+        specifier: ^2.0.0
+        version: 2.1.0
       vite:
         specifier: ^8.3.1
-        version: 8.4.4(@types/node@24.0.14)(esbuild@0.28.1)(sass@1.109.0)(terser@5.43.1)
+        version: 8.4.4(@types/node@24.0.14)(esbuild@0.28.1)(sass@2.1.0)(terser@5.43.1)
 
 packages:
 
@@ -966,8 +966,8 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
-  sass@1.109.0:
-    resolution: {integrity: sha512-tjCm9Z8mutJQqosjpjrupwdUNo47XyH7l4oqvURS/Gyz1WlBeEV+Jo0ZOyhlIZrmFi+2Zz196Sa/bkX8l1lPRw==}
+  sass@2.1.0:
+    resolution: {integrity: sha512-H7D6hisn2FtUX4w4wWIuhphVdr9ApcPD6Cn1K6ts/leVtOSUtnT03ZcBGhTHTEy3F6nkF6hQiLWSyP5Slx1l1Q==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
@@ -1303,10 +1303,10 @@ snapshots:
       undici-types: 7.8.0
     optional: true
 
-  '@vitejs/plugin-vue@6.1.1(vite@8.4.4(@types/node@24.0.14)(esbuild@0.28.1)(sass@1.109.0)(terser@5.43.1))(vue@3.5.47)':
+  '@vitejs/plugin-vue@6.1.1(vite@8.4.4(@types/node@24.0.14)(esbuild@0.28.1)(sass@2.1.0)(terser@5.43.1))(vue@3.5.47)':
     dependencies:
       '@rolldown/pluginutils': 1.1.2
-      vite: 8.4.4(@types/node@24.0.14)(esbuild@0.28.1)(sass@1.109.0)(terser@5.43.1)
+      vite: 8.4.4(@types/node@24.0.14)(esbuild@0.28.1)(sass@2.1.0)(terser@5.43.1)
       vue: 3.5.47
 
   '@vue/compiler-core@3.5.47':
@@ -1541,11 +1541,11 @@ snapshots:
 
   jquery@4.1.0: {}
 
-  laravel-vite-plugin@3.2.1(vite@8.4.4(@types/node@24.0.14)(esbuild@0.28.1)(sass@1.109.0)(terser@5.43.1)):
+  laravel-vite-plugin@3.2.1(vite@8.4.4(@types/node@24.0.14)(esbuild@0.28.1)(sass@2.1.0)(terser@5.43.1)):
     dependencies:
       picocolors: 1.1.1
       tinyglobby: 0.2.17
-      vite: 8.4.4(@types/node@24.0.14)(esbuild@0.28.1)(sass@1.109.0)(terser@5.43.1)
+      vite: 8.4.4(@types/node@24.0.14)(esbuild@0.28.1)(sass@2.1.0)(terser@5.43.1)
       vite-plugin-full-reload: 1.2.0
 
   lightningcss-android-arm64@1.33.0:
@@ -1665,7 +1665,7 @@ snapshots:
       '@rolldown/binding-win32-arm64-msvc': 1.5.1
       '@rolldown/binding-win32-x64-msvc': 1.5.1
 
-  sass@1.109.0:
+  sass@2.1.0:
     dependencies:
       chokidar: 5.0.0
       immutable: 5.1.9
@@ -1711,7 +1711,7 @@ snapshots:
       picocolors: 1.1.1
       picomatch: 4.0.7
 
-  vite@8.4.4(@types/node@24.0.14)(esbuild@0.28.1)(sass@1.109.0)(terser@5.43.1):
+  vite@8.4.4(@types/node@24.0.14)(esbuild@0.28.1)(sass@2.1.0)(terser@5.43.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -1723,7 +1723,7 @@ snapshots:
       esbuild: 0.28.1
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
-      sass: 1.109.0
+      sass: 2.1.0
       terser: 5.43.1
 
   vue@3.5.47:
