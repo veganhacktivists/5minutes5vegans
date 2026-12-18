@@ -74,6 +74,17 @@ check /robots.txt 200
 check /en/does-not-exist 404
 check /.env 403
 
+# A reset link carries its token and the email address: nginx must mask both in its access log
+curl --silent --output /dev/null "$base_url/en/password/reset/smoketoken?email=smoke%40example.org"
+container_log="$(docker logs "$container" 2>&1)"
+if [[ "$container_log" == *smoketoken* || "$container_log" == *example.org* ]]; then
+    fail "the access log shows a reset link's token or email address"
+fi
+if [[ "$container_log" != *"/en/password/reset/[hidden]"* ]]; then
+    fail "the access log has no masked reset link"
+fi
+echo "ok   reset link masked in the access log"
+
 redirect="$(curl --silent --output /dev/null --write-out '%{redirect_url}' --header 'Accept-Language: de-DE,de;q=0.9' "$base_url/")"
 if [[ "$redirect" != */de ]]; then
     fail "/ redirected to '$redirect', expected /de"

@@ -21,7 +21,7 @@ class PasswordResetLinkTest extends TestCase
         $this->get(route('password.request'))->assertOk()->assertHeaderMissing('Referrer-Policy');
     }
 
-    // nginx itself was tested by hand; this keeps the config from drifting back
+    // scripts/docker-smoke-test.sh checks nginx itself; this keeps the config from drifting back
     public function testTheAccessLogHidesResetLinks()
     {
         $config = file_get_contents(base_path('docker/nginx.conf'));
