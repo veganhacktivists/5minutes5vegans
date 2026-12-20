@@ -1,10 +1,10 @@
 # Nixpacks base image plus the PHP binary cache (nix-cache.veganhacktivists.org), so deploys
 # download the overlay's PHP instead of compiling it. See veganhacktivists/nixpkgs-php-overlay.
-buildImage = 'registry.veganhacktivists.org/nixpacks-php:ubuntu-1745885067-1'
+buildImage = 'registry.veganhacktivists.org/nixpacks-php:ubuntu-1745885067-2'
 
 [phases.setup]
 nixpkgsArchive = '02c087f3fe673c9e317f206a627cb6b910336dbe'
-nixOverlays = ['...', 'https://github.com/veganhacktivists/nixpkgs-php-overlay/archive/83918a5b80d52191337cdb21df6248285f79a7a1.tar.gz']
+nixOverlays = ['...', 'https://github.com/veganhacktivists/nixpkgs-php-overlay/archive/a2faf4005adc64452664340fe27efbd92e1d715c.tar.gz']
 nixPkgs = [
     "...",
     "nodejs_24",
@@ -19,6 +19,8 @@ nixPkgs = [
 cmds = [
     'php -v',
     '''php -r 'if (version_compare(PHP_VERSION, "8.4.29", "<")) { fwrite(STDERR, "PHP " . PHP_VERSION . " is older than required version\n"); exit(1); }' ''',
+    'node -v',
+    '''node -e 'const [a, b, c] = process.versions.node.split(".").map(Number); if (a !== 24 || b < 24 || (b === 24 && c < 0)) { console.error("Node.js " + process.versions.node + " is not 24.x >= 24.24.0"); process.exit(1); }' ''',
     'corepack enable',
     'corepack install',
     'mkdir -p /var/log/nginx && mkdir -p /var/cache/nginx',
