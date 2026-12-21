@@ -30,7 +30,7 @@ RUN composer install --no-dev --no-interaction --no-progress --prefer-dist --no-
 COPY . .
 RUN composer dump-autoload --no-dev --optimize
 
-FROM node:24-trixie-slim AS assets
+FROM node:26-trixie-slim AS assets
 WORKDIR /app
 RUN corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
