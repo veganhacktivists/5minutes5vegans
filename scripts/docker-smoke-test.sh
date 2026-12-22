@@ -125,6 +125,18 @@ for program in php-fpm nginx laravel-worker laravel-scheduler; do
 done
 echo "ok   supervisor programs running"
 
+for program in laravel-worker laravel-scheduler; do
+    program_user="$(docker exec "$container" sh -c "stat --format %U /proc/\$(supervisorctl pid $program)")"
+    if [ "$program_user" != "www-data" ]; then
+        fail "$program runs as '$program_user', expected www-data"
+    fi
+done
+not_writable="$(docker exec "$container" find /app/storage /app/bootstrap/cache ! -user www-data)"
+if [ -n "$not_writable" ]; then
+    fail "files php-fpm may not be able to rewrite: $not_writable"
+fi
+echo "ok   storage and caches belong to www-data"
+
 SECONDS=0
 docker stop "$container" > /dev/null
 if [ "$SECONDS" -ge 8 ]; then

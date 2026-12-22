@@ -38,11 +38,14 @@ so it doesn't have to be rediscovered. Last checked 26 September 2026.
 ## Starting up
 
 `docker/start.sh` runs, in order:
-1. the migrations
-2. `optimize --except=routes`, which caches config, events and views
-3. `tweets:generate`, to fill the replies cache
-4. `chmod -R ugo+rw storage`, so php-fpm can write what root created
+1. `chown` on `storage/` and `bootstrap/cache/`, so www-data owns anything root
+   left there
+2. the migrations
+3. `optimize --except=routes`, which caches config, events and views
+4. `tweets:generate`, to fill the replies cache
 5. supervisor, which starts php-fpm, nginx, the queue worker and the scheduler
+
+Steps 2 to 4 run as www-data, like php-fpm.
 
 It stops at the first step that fails, apart from `tweets:generate`. If
 generation fails, the site starts anyway, and the scheduler tries again within
@@ -55,6 +58,11 @@ php-fpm and nginx, and restarts them whenever they exit:
 - the queue worker, `php artisan queue:work`
 - the scheduler, `php artisan schedule:work`
 
+Both run as www-data, so php-fpm can write to the log and cache files they
+create. The Terminal in Coolify is root, so run artisan there as
+`runuser -u www-data -- php artisan ...`. A log file that root creates stops the
+site's own errors reaching it.
+
 The scheduler runs:
 - `tweets:generate` every ten minutes. It never overlaps itself. If it keeps
   failing, admin@veganhacktivists.org gets an email at most every six hours.
@@ -64,7 +72,8 @@ The scheduler runs:
 Coolify's scheduled task "Run scheduled jobs" (`php artisan schedule:run`,
 every minute) ran the schedule before the in-container scheduler existed. It's
 been **disabled** since 25 September 2026 rather than deleted. If the
-in-container scheduler ever stops, enable it again from the task's page.
+in-container scheduler ever stops, enable it again from the task's page, with
+the command changed to `runuser -u www-data -- php artisan schedule:run`.
 
 To check the scheduler, open the app's Terminal in Coolify and run:
 
@@ -108,8 +117,6 @@ Checked in the container on 26 September 2026:
 - The cache and sessions use `file`, the queue is `sync` and mail is `smtp`.
 - `storage/` persists across deploys (its logs go back to 2025), so the cache
   and sessions survive a deploy.
-- Files under `storage/` are owned by root but writable by everyone, so
-  php-fpm (www-data) can write what the root scheduler creates.
 - Nothing is ever queued with `sync`, so the queue worker has nothing to do.
 
 ## Analytics
