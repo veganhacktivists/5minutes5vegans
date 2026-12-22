@@ -77,6 +77,19 @@ class ProfileSecurityTest extends TestCase
         $this->assertSame('Still here', $user->fresh()->name);
     }
 
+    public function testSpacesAroundTheCurrentPasswordAreKept()
+    {
+        $user = $this->userWithPassword(' old password ');
+
+        $this->actingAs($user)->putJson(route('user.update', $user), [
+            'name' => $user->name,
+            'email' => 'new@example.com',
+            'current_password' => ' old password ',
+        ])->assertOk();
+
+        $this->assertSame('new@example.com', $user->fresh()->email);
+    }
+
     public function testChangingThePasswordSignsOutOtherSessions()
     {
         $user = $this->userWithPassword('old-password');
