@@ -16,6 +16,9 @@ class UserController extends Controller
     public function update(Request $request, User $user) {
         abort_unless((int) $user->id === (int) Auth::id(), 403);
 
+        // The session's own copy, so a new password doesn't sign this session out too
+        $user = Auth::user();
+
         $userData = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],

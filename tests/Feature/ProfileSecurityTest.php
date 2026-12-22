@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Mcamara\LaravelLocalization\Middleware\LaravelLocalizationRedirectFilter;
@@ -56,6 +57,24 @@ class ProfileSecurityTest extends TestCase
         ])->assertOk();
 
         $this->assertSame('New Name', $user->fresh()->name);
+    }
+
+    public function testChangingThePasswordKeepsYouSignedIn()
+    {
+        $user = $this->userWithPassword('old-password');
+        $save = fn (array $data) => $this->putJson(route('user.update', $user), $data + ['name' => $user->name, 'email' => $user->email]);
+
+        // Signed in through the session, so each request loads its own user as it does in production
+        $this->withSession([Auth::guard('web')->getName() => $user->id]);
+        $save([
+            'current_password' => 'old-password',
+            'password' => 'new-password',
+            'password_confirmation' => 'new-password',
+        ])->assertOk();
+
+        Auth::forgetGuards();
+        $save(['name' => 'Still here'])->assertOk();
+        $this->assertSame('Still here', $user->fresh()->name);
     }
 
     public function testChangingThePasswordSignsOutOtherSessions()
