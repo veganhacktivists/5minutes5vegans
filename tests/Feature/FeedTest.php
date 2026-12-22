@@ -52,6 +52,17 @@ class FeedTest extends TestCase
             ->assertSee('Reply on X');
     }
 
+    public function testAPostIsShownInFullAndItsMarkupStaysText()
+    {
+        // X sends &, < and > as entities
+        $tweet = Tweet::factory()->make(['id' => '1234', 'lang' => 'en', 'text' => 'I &lt;3 animals &amp; spend <500 a week <script>alert(1)</script> &lt;img src=x onerror=alert(2)&gt; bye']);
+
+        $this->view('inc.twitter', ['tweets' => collect([$tweet])])
+            ->assertSee('<p class="body">I &lt;3 animals &amp; spend &lt;500 a week &lt;script&gt;alert(1)&lt;/script&gt; &lt;img src=x onerror=alert(2)&gt; bye</p>', false)
+            ->assertDontSee('<script>alert(1)', false)
+            ->assertDontSee('<img src=x', false);
+    }
+
     public function testLargePostIdsStayIntactInLinks()
     {
         $id = '9999999999999999999';
