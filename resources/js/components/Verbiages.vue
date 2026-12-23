@@ -337,7 +337,7 @@ export default {
 
         endEditing: function() {
             if (this.creating) {
-                this.selected = { body: this.defaultMessage }
+                this.selected = { icon: 'fas fa-leaf', body: '' }
                 this.customVerbiages.pop()
                 this.creating = false
 
@@ -345,6 +345,7 @@ export default {
             } else Object.assign(this.selected, this.backup)
 
             this.editing = false
+            this.characterCountdown()
         },
 
         selectVerbiage: function(verbiage) {
@@ -412,27 +413,35 @@ export default {
         },
 
         saveVerbiage: function() {
-            if (this.creating)
-                axios.post('/verbiage/', this.selected).then((r) => {
+            // A second click can land before the button is disabled
+            if (this.busy) return
+            this.busy = true
+
+            const request = this.creating
+                ? axios.post('/verbiage/', this.selected).then((r) => {
                     this.selected.id = r.data.id
                     this.creating = false
                     this.editing = false
                 }, this.failedRequest)
-            else
-                axios
+                : axios
                     .put('/verbiage/' + this.selected.id, this.selected)
                     .then((r) => {
                         this.editing = false
                     }, this.failedRequest)
+
+            request.finally(() => (this.busy = false))
         },
 
         deleteVerbiage: function() {
+            if (this.busy) return
+
             if (
                 !confirm(this.lang.confirmDelete.replace(':title', this.selected.title))
             )
                 return
 
             const id = this.selected.id
+            this.busy = true
 
             axios.delete('/verbiage/' + id).then((r) => {
                 const index = this.customVerbiages.findIndex((verbiage) => verbiage.id === id)
@@ -442,7 +451,7 @@ export default {
                 this.selected = { icon: 'fas fa-leaf', body: '' }
                 this.characterCountdown()
                 if (!this.customVerbiages.length) this.$emit('update:custom', false)
-            }, this.failedRequest)
+            }, this.failedRequest).finally(() => (this.busy = false))
         },
 
         failedRequest: function(r) {

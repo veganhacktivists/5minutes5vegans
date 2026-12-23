@@ -26,7 +26,7 @@
                 </div>
             </div>
 
-            <p class="body">{{ strip_tags(html_entity_decode($tweet->text)) }}</p>
+            <p class="body">{{ html_entity_decode($tweet->text) }}</p>
 
             @foreach ($tweet->media as $media)
                 <div>
