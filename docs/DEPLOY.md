@@ -85,6 +85,21 @@ supervisorctl status
 output goes to Coolify's Logs, next to nginx's access log, and should show
 `tweets:generate` running every ten minutes.
 
+## Rolling back past Bluesky
+
+Coolify's Rollback page puts the old code back but leaves the database alone.
+Versions from before Bluesky posts would show them as X posts with broken links,
+so to go back that far:
+
+1. Roll back or stop `5m5v-bot`, so no more Bluesky posts arrive.
+2. Open the Terminal of `5m5v-database`, log in to the database and run
+   `DELETE FROM tweets WHERE platform = 'bluesky';`
+3. Roll back `5m5v` on its Rollback page.
+
+Leave the `platform` column where it is. The old code ignores it, and new posts
+get its default, `x`. Don't run `migrate:rollback`: the running site needs the
+column until the old version is up.
+
 ## Health check
 
 The Dockerfile's `HEALTHCHECK` requests `http://localhost/up` inside the
