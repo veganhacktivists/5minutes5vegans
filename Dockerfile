@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1
 
 # PHP extensions are compiled here, so their -dev packages stay out of the runtime image
-FROM php:8.4-fpm-trixie AS php-extensions
+FROM php:8.6-fpm-trixie AS php-extensions
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends libicu-dev \
     && docker-php-ext-install -j"$(nproc)" bcmath intl opcache pcntl pdo_mysql
 
-FROM php:8.4-fpm-trixie AS php
+FROM php:8.6-fpm-trixie AS php
 # intl needs libicu at runtime. Its package name changes with each Debian release,
 # so a base image on a newer Debian fails here rather than at runtime.
 RUN apt-get update \
