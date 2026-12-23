@@ -32,6 +32,18 @@ async function openMessages(page, isMobile) {
     if (isMobile) await page.locator('.swiper-pagination-bullet').first().click()
 }
 
+async function signInToOwnMessages(page, isMobile) {
+    // Seeded by database/seeds/BrowserTestUserSeeder.php
+    await page.goto('/en/login')
+    await page.locator('input[name=email]').fill('browser-test@example.com')
+    await page.locator('input[name=password]').fill('password')
+    await page.locator('button[type=submit]').click()
+    await expect(page.locator('.verbiage-link').first()).toBeAttached()
+
+    if (isMobile) await page.locator('.swiper-pagination-bullet').first().click()
+    await page.getByRole('button', { name: 'Your own' }).click()
+}
+
 async function expectNoSidewaysScroll(page) {
     const overflow = await page.evaluate(() => ({
         page: document.documentElement.scrollWidth - window.innerWidth,
@@ -308,19 +320,50 @@ test('a signed-in volunteer can pick an icon for their own message', async ({ pa
         json: { icons: { leaf: { body: '<path d="M0 0h1v1H0z"/>' } }, width: 512, height: 512 },
     }))
 
-    // Seeded by database/seeds/BrowserTestUserSeeder.php
-    await page.goto('/en/login')
-    await page.locator('input[name=email]').fill('browser-test@example.com')
-    await page.locator('input[name=password]').fill('password')
-    await page.locator('button[type=submit]').click()
-    await expect(page.locator('.verbiage-link').first()).toBeAttached()
-
-    if (isMobile) await page.locator('.swiper-pagination-bullet').first().click()
-    await page.getByRole('button', { name: 'Your own' }).click()
+    await signInToOwnMessages(page, isMobile)
     await page.getByRole('button', { name: 'New', exact: true }).click()
     await page.locator('#icon-select').click()
 
     await expect(page.locator('.icon-element').first()).toBeVisible()
+})
+
+test('clicking Save or Delete twice sends one request', async ({ page, isMobile }) => {
+    const sent = []
+    await page.route('**/verbiage/**', async (route) => {
+        sent.push(route.request().method())
+        await new Promise((resolve) => setTimeout(resolve, 300))
+        await route.continue()
+    })
+    page.on('dialog', (dialog) => dialog.accept())
+    await signInToOwnMessages(page, isMobile)
+
+    // Both clicks land before the page can redraw
+    const clickTwice = (name) => page.getByRole('button', { name, exact: true }).evaluate((button) => {
+        button.click()
+        button.click()
+    })
+
+    await page.getByRole('button', { name: 'New', exact: true }).click()
+    await page.locator('.verbiage-msg textarea').fill('Hello')
+    await clickTwice('Save')
+    await expect(page.getByRole('button', { name: 'Edit', exact: true })).toBeEnabled()
+    expect(sent).toEqual(['POST'])
+
+    await clickTwice('Delete')
+    await expect(page.getByRole('button', { name: 'Delete', exact: true })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'New', exact: true })).toBeEnabled()
+    expect(sent).toEqual(['POST', 'DELETE'])
+})
+
+test('cancelling a new message leaves the box empty', async ({ page, isMobile }) => {
+    await signInToOwnMessages(page, isMobile)
+    await page.getByRole('button', { name: 'New', exact: true }).click()
+    await page.locator('.verbiage-msg textarea').fill('Half a thought')
+    await page.getByRole('button', { name: 'Cancel', exact: true }).click()
+
+    await expect(page.locator('.verbiage-msg textarea')).toHaveValue('')
+    await expect(page.locator('.cc-count')).toContainText('280')
+    await expect(page.locator('.copy-btn')).toBeDisabled()
 })
 
 test('on a phone, the inactive pager tab keeps its outline', async ({ page, isMobile }) => {

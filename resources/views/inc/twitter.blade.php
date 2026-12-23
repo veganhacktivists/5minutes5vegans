@@ -27,7 +27,7 @@
                 <img class="x-logo" src="{{ asset('images/twitter/logo.svg') }}" alt="X" width="20" height="20">
             </div>
 
-            <p class="body">{{ strip_tags(html_entity_decode($tweet->text)) }}</p>
+            <p class="body">{{ html_entity_decode($tweet->text) }}</p>
 
             @foreach ($tweet->media as $media)
                 <div>

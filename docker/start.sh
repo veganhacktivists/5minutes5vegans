@@ -2,18 +2,22 @@
 # Stop at the first failure, except reply generation below
 set -e
 
-php artisan migrate --force
+# Everything that writes here runs as www-data. The storage volume can still hold
+# files from when these steps and the scheduler ran as root.
+chown -R www-data:www-data /app/storage /app/bootstrap/cache
+
+artisan() {
+    runuser -u www-data -- php artisan "$@"
+}
+
+artisan migrate --force
 
 # Not routes: they depend on the locale in the URL
-php artisan optimize --except=routes
+artisan optimize --except=routes
 
 # Allowed to fail: the last good replies stay cached and the scheduler retries
-if ! php artisan tweets:generate; then
+if ! artisan tweets:generate; then
     echo "tweets:generate failed, the scheduler will retry"
 fi
-
-# The storage volume holds files written by root (these steps, the scheduler),
-# which php-fpm's www-data workers must be able to rewrite
-chmod -R ugo+rw /app/storage
 
 exec supervisord -c /etc/supervisord.conf
