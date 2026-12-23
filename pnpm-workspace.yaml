@@ -2,7 +2,7 @@
 overrides:
   immutable: ^5.1.5
   picomatch: ^4.0.4
-  rollup: ^4.59.0
+  rollup: ^5.0.0
 
 # Neither needs its install script: both ship prebuilt binaries
 allowBuilds:
