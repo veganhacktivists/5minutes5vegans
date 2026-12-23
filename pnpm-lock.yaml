@@ -226,16 +226,16 @@ importers:
         version: 1.66.1
       '@vitejs/plugin-vue':
         specifier: ^6.0.9
-        version: 6.1.2(vite@8.4.4(sass@1.109.0))(vue@3.5.48)
+        version: 6.1.2(vite@8.4.5(sass@1.109.0))(vue@3.5.48)
       laravel-vite-plugin:
         specifier: ^3.2.0
-        version: 3.2.1(vite@8.4.4(sass@1.109.0))
+        version: 3.2.1(vite@8.4.5(sass@1.109.0))
       sass:
         specifier: ^1.89.2
         version: 1.109.0
       vite:
         specifier: ^8.3.1
-        version: 8.4.4(sass@1.109.0)
+        version: 8.4.5(sass@1.109.0)
 
 packages:
 
@@ -816,8 +816,8 @@ packages:
   vite-plugin-full-reload@1.2.0:
     resolution: {integrity: sha512-kz18NW79x0IHbxRSHm0jttP4zoO9P9gXh+n6UTwlNKnviTTEpOlum6oS9SmecrTtSr+muHEn5TUuC75UovQzcA==}
 
-  vite@8.4.4:
-    resolution: {integrity: sha512-UTXAyqEBRcwJNo562rfFirbxBDHRJg7RbYGBdSDsBp+UyZQqc3aOX39Mi0ga4gPT8T0/9w8lMTaDC/RTaJO+RQ==}
+  vite@8.4.5:
+    resolution: {integrity: sha512-D1pBGmAqvuYEVw9z3VK+O6fJfBwr5/C8DFo7oTls79y0gf3lLyXI1zGn8T1mQMenZtdcSPtsB6ag0VsX3sLAhA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -1007,10 +1007,10 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.2': {}
 
-  '@vitejs/plugin-vue@6.1.2(vite@8.4.4(sass@1.109.0))(vue@3.5.48)':
+  '@vitejs/plugin-vue@6.1.2(vite@8.4.5(sass@1.109.0))(vue@3.5.48)':
     dependencies:
       '@rolldown/pluginutils': 1.1.2
-      vite: 8.4.4(sass@1.109.0)
+      vite: 8.4.5(sass@1.109.0)
       vue: 3.5.48
 
   '@vue/compiler-core@3.5.48':
@@ -1206,11 +1206,11 @@ snapshots:
 
   jquery@4.1.0: {}
 
-  laravel-vite-plugin@3.2.1(vite@8.4.4(sass@1.109.0)):
+  laravel-vite-plugin@3.2.1(vite@8.4.5(sass@1.109.0)):
     dependencies:
       picocolors: 1.1.1
       tinyglobby: 0.2.17
-      vite: 8.4.4(sass@1.109.0)
+      vite: 8.4.5(sass@1.109.0)
       vite-plugin-full-reload: 1.2.0
 
   lightningcss-android-arm64@1.33.0:
@@ -1348,7 +1348,7 @@ snapshots:
       picocolors: 1.1.1
       picomatch: 4.0.7
 
-  vite@8.4.4(sass@1.109.0):
+  vite@8.4.5(sass@1.109.0):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
